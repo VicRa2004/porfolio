@@ -2,12 +2,41 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import projects from '../data/projects.json';
+import projectsData from '../data/projects.json';
+import backdropDark from '../assets/projects/backdrop-dark-glass.png';
+import backdropWarm from '../assets/projects/backdrop-warm-stone.png';
+
+interface Project {
+  title: string;
+  description: string;
+  technologies: string[];
+  image: string | null;
+  presentation?: 'browser' | 'editorial';
+  backdrop?: 'dark' | 'warm';
+  imagePosition?: string;
+  link: string | null;
+  repo: string | null;
+  category: string;
+  featured?: boolean;
+}
+
+const projects = projectsData as Project[];
 
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.{png,jpg,jpeg,webp}', {
   eager: true,
 });
 const imageFor = (file: string | null) => (file ? images[`../assets/projects/${file}`]?.default : undefined);
+
+const backdropFor = (kind?: 'dark' | 'warm') => (kind === 'warm' ? backdropWarm : backdropDark);
+
+const hostOf = (url: string | null) => {
+  if (!url) return null;
+  try {
+    return new URL(url).host;
+  } catch {
+    return null;
+  }
+};
 
 const groups = [
   { id: 'general', title: 'Productos y clientes' },
@@ -39,15 +68,63 @@ const initials = (title: string) =>
             .map((project) => {
               const image = imageFor(project.image);
               const href = project.link ?? project.repo;
+              const isBrowser = project.presentation === 'browser' && Boolean(image);
+              const backdropKind = project.backdrop ?? 'dark';
+              const domain = hostOf(project.link);
+              const screenshotSizes = project.featured
+                ? '(min-width: 900px) 520px, 92vw'
+                : '(min-width: 900px) 390px, 92vw';
+
               return (
                 <li class:list={['card', { featured: project.featured }]}>
-                  <div class="media">
-                    {image ? (
-                      <Image src={image} alt="" widths={[480, 800, 1100]} sizes={project.featured ? '(min-width: 900px) 560px, 100vw' : '(min-width: 900px) 420px, 100vw'} />
-                    ) : (
-                      <span class="placeholder" aria-hidden="true">{initials(project.title)}</span>
-                    )}
-                  </div>
+                  {isBrowser && image ? (
+                    <div class:list={['media', 'media--framed', `media--${backdropKind}`]}>
+                      <Image
+                        src={backdropFor(backdropKind)}
+                        alt=""
+                        aria-hidden="true"
+                        class="media-backdrop"
+                        widths={[480, 800, 1100]}
+                        sizes={project.featured ? '(min-width: 900px) 560px, 100vw' : '(min-width: 900px) 420px, 100vw'}
+                        loading="lazy"
+                      />
+                      <div class="browser-frame">
+                        <div class="browser-bar" aria-hidden="true">
+                          <span class="browser-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                          </span>
+                          {domain && <span class="browser-domain">{domain}</span>}
+                        </div>
+                        <div class="browser-viewport">
+                          <Image
+                            src={image}
+                            alt=""
+                            widths={[480, 800, 1100]}
+                            sizes={screenshotSizes}
+                            loading="lazy"
+                            style={project.imagePosition ? `object-position: ${project.imagePosition}` : undefined}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div class="media media--editorial">
+                      {image ? (
+                        <Image
+                          src={image}
+                          alt=""
+                          widths={[480, 800, 1100]}
+                          sizes={project.featured ? '(min-width: 900px) 560px, 100vw' : '(min-width: 900px) 420px, 100vw'}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span class="placeholder" aria-hidden="true">{initials(project.title)}</span>
+                      )}
+                    </div>
+                  )}
+
                   <div class="content">
                     {project.featured && <p class="eyebrow badge">Proyecto destacado</p>}
                     <h4 class="card-title">
@@ -136,6 +213,7 @@ const initials = (title: string) =>
   }
 
   .media {
+    position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: var(--radius-md);
@@ -143,16 +221,144 @@ const initials = (title: string) =>
     background: var(--accent-soft);
   }
 
-  .media img {
+  /* Portadas editoriales a sangre (Hexacore, Sistema Ganadero) */
+  .media--editorial img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Capturas reales enmarcadas sobre fondos arquitectónicos de estudio */
+  .media--framed {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(0.75rem, 1.8vw, 1.35rem) clamp(0.75rem, 1.8vw, 1.35rem) 0;
+  }
+
+  .featured .media--framed {
+    padding: clamp(1rem, 2.2vw, 1.75rem) clamp(1rem, 2.2vw, 1.75rem) 0;
+  }
+
+  .media-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .browser-frame {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow:
+      0 16px 36px -10px rgb(0 0 0 / 0.42),
+      0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+
+  .media--warm .browser-frame {
+    box-shadow:
+      0 16px 34px -12px rgb(40 32 22 / 0.28),
+      0 0 0 1px rgb(255 255 255 / 0.65);
+  }
+
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+    height: 22px;
+    padding-inline: 0.6rem;
+    background: rgb(22 18 30 / 0.88);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .media--warm .browser-bar {
+    background: rgb(247 245 240 / 0.92);
+    border-bottom: 1px solid rgb(23 20 31 / 0.08);
+  }
+
+  .browser-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .browser-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.28);
+  }
+
+  .media--warm .browser-dots span {
+    background: rgb(23 20 31 / 0.2);
+  }
+
+  .browser-domain {
+    margin-inline: auto;
+    padding-right: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+    color: rgb(238 234 244 / 0.68);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .media--warm .browser-domain {
+    color: rgb(93 88 104 / 0.82);
+  }
+
+  .browser-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .browser-viewport img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    transition: transform 0.6s var(--ease-out);
   }
 
-  .card:hover .media img {
-    transform: scale(1.03);
+  @media (prefers-reduced-motion: no-preference) {
+    .media--editorial img {
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .card:hover .media--editorial img {
+      transform: scale(1.03);
+    }
+
+    .media-backdrop {
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .browser-frame {
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .card:hover .media-backdrop {
+      transform: scale(1.04);
+    }
+
+    .card:hover .browser-frame {
+      transform: translateY(-4px) scale(1.015);
+    }
   }
 
   .placeholder {
@@ -193,12 +399,20 @@ const initials = (title: string) =>
 
   .card-link .icon {
     color: var(--subtle);
-    transition: transform 0.25s var(--ease-out), color 0.2s ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card-link .icon {
+      transition: transform 0.25s var(--ease-out), color 0.2s ease;
+    }
+
+    .card:hover .card-link .icon {
+      transform: translate(2px, -2px);
+    }
   }
 
   .card:hover .card-link .icon {
     color: var(--accent);
-    transform: translate(2px, -2px);
   }
 
   .description {

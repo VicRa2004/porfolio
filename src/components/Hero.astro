@@ -1,34 +1,79 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import personal from '../data/personal.json';
+import hexLight from '../assets/hero/hex-sculpture-light.png';
+import hexDark from '../assets/hero/hex-sculpture-dark.png';
 
 const lastNames = personal.name.replace(personal.shortName, '').trim();
 const firstNames = personal.shortName;
 ---
 
-<section class="hero container" aria-labelledby="hero-title" data-sky>
-  <canvas class="sky-canvas" aria-hidden="true"></canvas>
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow reveal" style="--i: 0">{personal.role} · {personal.location}</p>
 
-  <p class="eyebrow reveal" style="--i: 0">{personal.role} · {personal.location}</p>
+      <h1 id="hero-title" class="title reveal" style="--i: 1">
+        {firstNames}<br />
+        <span class="muted">{lastNames}</span><span class="dot">.</span>
+      </h1>
 
-  <h1 id="hero-title" class="title reveal" style="--i: 1">
-    {firstNames}<br />
-    <span class="muted">{lastNames}</span><span class="dot">.</span>
-  </h1>
+      <p class="bio reveal" style="--i: 2">{personal.bio}</p>
 
-  <div class="body">
-    <p class="bio reveal" style="--i: 2">{personal.bio}</p>
-
-    <div class="cta reveal" style="--i: 3">
-      <a href={personal.cv} class="btn btn-primary" download="CV - Víctor Raúl García García.pdf">
-        <Icon name="download" size={18} />
-        Descargar CV
-      </a>
-      <a href="/contacto" class="btn btn-ghost">
-        Hablemos
-        <Icon name="arrow-right" size={18} />
-      </a>
+      <div class="cta reveal" style="--i: 3">
+        <a href={personal.cv} class="btn btn-primary" download="CV - Víctor Raúl García García.pdf">
+          <Icon name="download" size={18} />
+          Descargar CV
+        </a>
+        <a href="/contacto" class="btn btn-ghost">
+          Hablemos
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
     </div>
+
+    <figure class="hero-artifact reveal" style="--i: 2">
+      <div class="artifact-stage" data-artifact-stage data-mode="lens">
+        <span class="corner corner-tl" aria-hidden="true"></span>
+        <span class="corner corner-tr" aria-hidden="true"></span>
+        <span class="corner corner-bl" aria-hidden="true"></span>
+        <span class="corner corner-br" aria-hidden="true"></span>
+
+        <div class="artifact-media" aria-hidden="true">
+          <Image
+            src={hexLight}
+            alt=""
+            class="artifact-img artifact-img--light"
+            widths={[420, 640, 880]}
+            sizes="(min-width: 960px) 440px, 320px"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <Image
+            src={hexDark}
+            alt=""
+            class="artifact-img artifact-img--dark"
+            widths={[420, 640, 880]}
+            sizes="(min-width: 960px) 440px, 320px"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+
+        <canvas class="ascii-lens" aria-hidden="true"></canvas>
+      </div>
+
+      <figcaption class="artifact-bar">
+        <span class="artifact-caption">FIG. 01 · ARQ. HEXAGONAL</span>
+        <button type="button" class="ascii-toggle" data-ascii-toggle aria-pressed="false">
+          <Icon name="grid-3x3" size={13} />
+          <span>Vista ASCII</span>
+        </button>
+      </figcaption>
+    </figure>
   </div>
 
   <ul role="list" class="meta reveal" style="--i: 4">
@@ -51,45 +96,39 @@ const firstNames = personal.shortName;
 </section>
 
 <script>
-  import { mountCosmos } from '../scripts/cosmos-engine';
+  import { mountHexAsciiLens } from '../scripts/hex-ascii-lens';
 
-  const hero = document.querySelector<HTMLElement>('[data-sky]');
-  const canvas = hero?.querySelector<HTMLCanvasElement>('.sky-canvas');
+  const stage = document.querySelector<HTMLElement>('[data-artifact-stage]');
+  const canvas = stage?.querySelector<HTMLCanvasElement>('.ascii-lens');
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-ascii-toggle]');
 
-  if (hero && canvas) {
-    mountCosmos(hero, canvas);
+  if (stage && canvas && toggleBtn) {
+    mountHexAsciiLens(stage, canvas, toggleBtn);
   }
 </script>
 
 <style>
   .hero {
-    position: relative;
-    isolation: isolate;
-    padding-block: clamp(3.5rem, 10vw, 8rem) clamp(3rem, 7vw, 5.5rem);
+    padding-block: clamp(2.75rem, 6vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem);
   }
 
-  .sky-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    user-select: none;
-    /* Se desvanece suavemente en los bordes para integrarse con el fondo */
-    mask-image: linear-gradient(to right, transparent, #000 7%, #000 94%, transparent),
-      linear-gradient(to bottom, #000 75%, transparent);
-    mask-composite: intersect;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 94%, transparent),
-      linear-gradient(to bottom, #000 75%, transparent);
-    -webkit-mask-composite: source-in;
+  .hero-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.25rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .title {
     margin-top: var(--space-5);
-    font-size: clamp(2.9rem, 1.4rem + 7vw, 7rem);
+    font-size: clamp(2.7rem, 1.3rem + 4.8vw, 5.25rem);
     font-weight: 700;
-    line-height: 0.95;
+    line-height: 0.96;
     letter-spacing: -0.045em;
   }
 
@@ -102,15 +141,10 @@ const firstNames = personal.shortName;
     color: var(--accent);
   }
 
-  .body {
-    display: grid;
-    gap: var(--space-6);
-    margin-top: var(--space-7);
-  }
-
   .bio {
-    max-width: 56ch;
-    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+    margin-top: var(--space-6);
+    max-width: 52ch;
+    font-size: clamp(1.02rem, 0.98rem + 0.25vw, 1.15rem);
     color: var(--muted);
   }
 
@@ -118,6 +152,182 @@ const firstNames = personal.shortName;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  /* Escultura arquitectónica + lente ASCII interactivo */
+  .hero-artifact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .artifact-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    cursor: crosshair;
+    user-select: none;
+    touch-action: pan-y;
+  }
+
+  .artifact-stage[data-mode='ascii'] {
+    cursor: default;
+  }
+
+  /* Finas marcas de encuadre editorial en las cuatro esquinas */
+  .corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--line);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+    z-index: 3;
+    transition: border-color 0.25s ease;
+  }
+
+  .artifact-stage:hover .corner,
+  .artifact-stage[data-mode='ascii'] .corner {
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+  }
+
+  .corner-tl {
+    top: 0;
+    left: 0;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .corner-tr {
+    top: 0;
+    right: 0;
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+
+  .corner-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .corner-br {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+
+  .artifact-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* Disuelve suavemente el fondo del estudio con el fondo real del tema */
+    mask-image: radial-gradient(closest-side at center, #000 68%, rgba(0, 0, 0, 0.72) 84%, transparent 99%);
+    -webkit-mask-image: radial-gradient(closest-side at center, #000 68%, rgba(0, 0, 0, 0.72) 84%, transparent 99%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .artifact-media {
+      transition: opacity 0.35s var(--ease-out);
+    }
+  }
+
+  .artifact-stage[data-mode='ascii'] .artifact-media {
+    opacity: 0.06;
+  }
+
+  .artifact-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .artifact-img--light {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .artifact-img--dark {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  :global([data-theme='dark']) .artifact-img--light {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  :global([data-theme='dark']) .artifact-img--dark {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ascii-lens {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .artifact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--line);
+  }
+
+  .artifact-caption {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--subtle);
+  }
+
+  .ascii-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.32rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .ascii-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ascii-toggle[aria-pressed='true'] {
+    border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
   }
 
   .meta {
@@ -125,7 +335,7 @@ const firstNames = personal.shortName;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3) var(--space-5);
-    margin-top: var(--space-8);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
     padding-top: var(--space-5);
     border-top: 1px solid var(--line);
     font-size: 0.875rem;
@@ -179,10 +389,16 @@ const firstNames = personal.shortName;
     color: var(--accent);
   }
 
-  @media (min-width: 900px) {
-    .body {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+      gap: clamp(2rem, 4vw, 4.5rem);
+    }
+
+    .hero-artifact {
+      max-width: 440px;
+      margin-inline: 0 0;
+      justify-self: end;
     }
   }
 </style>
