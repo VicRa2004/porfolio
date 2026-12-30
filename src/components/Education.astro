@@ -1,4 +1,5 @@
 ---
+import certifications from '../data/certifications.json';
 import education from '../data/education.json';
 import languages from '../data/languages.json';
 ---
@@ -21,6 +22,25 @@ import languages from '../data/languages.json';
             </p>
             <p class="primary">{entry.degree}</p>
             <p class="secondary">{entry.school}, {entry.location}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="eyebrow block-title certifications">Certificados</h3>
+      <ul role="list" class="entries">
+        {certifications.map((entry) => (
+          <li>
+            <p class="date">
+              {entry.date}<span> · {entry.note}</span>
+            </p>
+            <p class="primary">{entry.title}</p>
+            <p class="secondary">
+              {entry.issuer} ·{' '}
+              <a href={entry.file} target="_blank" rel="noopener noreferrer" class="link">
+                Ver certificado
+                <span class="sr-only">de {entry.title} (PDF, se abre en una pestaña nueva)</span>
+              </a>
+            </p>
           </li>
         ))}
       </ul>
@@ -54,6 +74,10 @@ import languages from '../data/languages.json';
 
   .block-title {
     margin-bottom: var(--space-4);
+  }
+
+  .certifications {
+    margin-top: var(--space-6);
   }
 
   .entries {

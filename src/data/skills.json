@@ -6,5 +6,6 @@
   { "category": "Arquitectura y calidad", "items": ["Arquitectura Hexagonal", "Inyección de dependencias", "Zod", "Jest", "Vitest", "Supertest", "Playwright", "Biome", "ESLint"] },
   { "category": "Seguridad", "items": ["JWT", "Bcrypt", "RBAC", "Rate limiting"] },
   { "category": "DevOps", "items": ["Docker", "Docker Compose", "Dokploy", "Traefik", "Git/GitHub", "pnpm workspaces", "Turborepo"] },
-  { "category": "Móvil e integraciones", "items": ["Capacitor (Android)", "ML Kit", "Impresoras térmicas Star", "WhatsApp", "Cloudinary", "Nodemailer", "Leaflet", "PDF y QR", "Google Gemini", "OpenRouter"] }
+  { "category": "Móvil e integraciones", "items": ["Capacitor (Android)", "ML Kit", "Impresoras térmicas Star", "WhatsApp", "Cloudinary", "Nodemailer", "Leaflet", "PDF y QR", "Google Gemini", "OpenRouter"] },
+  { "category": "Ofimática y datos", "items": ["Excel (intermedio)", "Word (intermedio)", "Power BI"] }
 ]
