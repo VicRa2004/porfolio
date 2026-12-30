@@ -13,9 +13,9 @@
     ]
   },
   {
-    "title": "Sistema de turnos para tienda departamental",
+    "title": "Polaris — sistema de turnos para tienda departamental",
     "role": "Desarrollador full stack",
-    "stack": ["Express", "Prisma", "PostgreSQL", "Socket.IO", "React", "Capacitor"],
+    "stack": ["Express", "Hono", "Prisma", "PostgreSQL", "Socket.IO", "React", "Capacitor"],
     "highlights": [
       "Desarrollé una API de turnos en tiempo real con Socket.IO y avisos automáticos a clientes por WhatsApp.",
       "Construí una app Android con Capacitor con escaneo de códigos, impresión de tickets en impresoras térmicas Star y panel de métricas."
@@ -24,11 +24,11 @@
   },
   {
     "title": "SIGIT — Sistema Integral de Gestión de Infraestructura TI",
-    "role": "Desarrollador full stack",
-    "stack": ["Bun", "Hono", "Prisma", "MariaDB", "React", "TanStack", "Leaflet"],
+    "role": "Desarrollador backend · Residencia profesional",
+    "stack": ["Bun", "Hono", "TypeScript", "Prisma", "MariaDB"],
     "highlights": [
-      "Desarrollé una plataforma institucional para inventariar redes, servidores, máquinas virtuales, sistemas y campus físico.",
-      "Diseñé la arquitectura en módulos por dominio, con control de acceso por roles (RBAC), bitácora de auditoría y georreferenciación de activos en mapas."
+      "Desarrollé la API REST de una plataforma institucional para inventariar redes, servidores, máquinas virtuales, sistemas y campus físico.",
+      "Diseñé la arquitectura en módulos por dominio, con control de acceso por roles (RBAC), bitácora de auditoría y 116 pruebas automatizadas aprobadas."
     ],
     "links": []
   },
@@ -53,7 +53,7 @@
       "Implementé la gestión de cursos, inscripciones con control de cupos, temarios y asistencia para alumnos, instructores y administradores.",
       "Estructuré la API con Arquitectura Hexagonal dividida en 4 contextos acotados."
     ],
-    "links": [{ "label": "Repositorio", "url": "https://github.com/VicRa2004/next-code-app" }]
+    "links": [{ "label": "Sitio", "url": "https://nextcode.orbitcms.mx" }]
   },
   {
     "title": "Hexacore — plantilla base de Arquitectura Hexagonal",
@@ -61,18 +61,19 @@
     "stack": ["Bun", "Hono", "Prisma", "TSyringe", "Zod"],
     "highlights": [
       "Creé un boilerplate open source (MIT) con autenticación, autorización y guías para crear módulos.",
-      "Lo reutilicé como base de SIGIT, Cosmoflow y del Sistema Ganadero."
+      "Lo reutilicé como base de SIGIT, Cosmoflow y Taurus."
     ],
     "links": [{ "label": "Repositorio", "url": "https://github.com/VicRa2004/Hexacore" }]
   },
   {
-    "title": "Sistema Ganadero",
+    "title": "Taurus — sistema de gestión ganadera",
     "role": "Desarrollador full stack",
     "stack": ["Bun", "Hono", "Prisma", "PostgreSQL", "React", "TanStack", "shadcn/ui"],
     "highlights": [
-      "Desarrollé un sistema de gestión ganadera con API en Arquitectura Hexagonal y frontend en React."
+      "Desarrollé la gestión de ganado, salud, terrenos e insumos de varios ranchos, con API en Arquitectura Hexagonal y frontend en React.",
+      "Implementé permisos por rol y verificación en dos pasos."
     ],
-    "links": [{ "label": "Repositorio", "url": "https://github.com/VicRa2004/sistema-ganadero" }]
+    "links": []
   },
   {
     "title": "Sistema de Evaluación Docente",

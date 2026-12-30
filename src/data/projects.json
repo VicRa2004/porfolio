@@ -22,19 +22,36 @@
     "featured": true
   },
   {
-    "title": "Sistema Ganadero",
-    "description": "Plataforma de gestión de ganado para pequeños productores. Permite gestionar el inventario, la producción y las ventas de ganado.",
+    "title": "Taurus",
+    "description": "Plataforma de gestión ganadera para ranchos: ganado, historial clínico, terrenos e inventario de insumos, con roles, permisos y verificación en dos pasos.",
     "technologies": [
+      "Bun",
+      "Hono",
+      "Prisma",
+      "PostgreSQL",
       "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
-      "Express"
+      "TanStack"
     ],
     "image": "sistema-ganadero.png",
     "presentation": "editorial",
     "link": null,
-    "repo": "https://github.com/VicRa2004/sistema-ganado-front-3",
+    "repo": null,
+    "category": "general"
+  },
+  {
+    "title": "Polaris",
+    "description": "Sistema de turnos por sucursal: kiosco de autoservicio, pantallas de llamado en tiempo real, avisos por WhatsApp, impresión de tickets térmicos y reportes. Web y app Android.",
+    "technologies": [
+      "Hono",
+      "Prisma",
+      "PostgreSQL",
+      "React",
+      "Capacitor"
+    ],
+    "image": null,
+    "presentation": "editorial",
+    "link": null,
+    "repo": null,
     "category": "general"
   },
   {
@@ -85,7 +102,7 @@
     "presentation": "browser",
     "backdrop": "dark",
     "imagePosition": "top center",
-    "link": "https://nextcode.villahermosa.tecnm.mx",
+    "link": "https://nextcode.orbitcms.mx",
     "repo": null,
     "category": "general"
   },
